@@ -23,6 +23,7 @@
     "d05\\.dat"
   ],
   "dlc": true,
+  "lsfg": false,
   "movies": {
     "match": "data/movie/.*\\.wmv",
     "fraction": 0.35,

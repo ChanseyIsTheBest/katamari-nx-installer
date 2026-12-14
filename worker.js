@@ -117,9 +117,12 @@ self.onmessage = async ({ data }) => {
         pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes)),
       loadWmv3: async () => (await import('./wasm/wmv3.mjs')).default(quiet()),
       loadXma: async () => (await import('./wasm/xma.mjs')).default(quiet()),
+      // ssasr-nx-installer (2026-11-28): zstd for the shaders' package (lib/zstd.js, wasm/src/zstd)
+      loadZstd: async () => (await import('./wasm/zstd.mjs')).default(quiet()),
     };
     const report = await buildPackage({
       game, manifest, files: gameFiles(data.entries), dlc: gameFiles(data.dlc || []), update: gameFiles(data.update || []),
+      lsfg: data.lsfg || [],  // 2026-12-11: LSFG's shader cache, made on the page (lib/lsfg.js)
       fetchRelease, tools, sink,
       compile: data.compile !== false,
       options: data.options || {},

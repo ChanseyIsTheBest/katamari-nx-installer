@@ -41,6 +41,8 @@
     .detected.bad { border-color: var(--bad); color: var(--bad); }
     .option { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; color: var(--muted); }
     .option input { margin-top: 5px; }
+    .coverage { flex-direction: column; gap: 4px; margin-left: 26px; }
+    .coverage label { display: flex; gap: 8px; align-items: flex-start; }
     progress { width: 100%; height: 12px; margin-top: 12px; accent-color: var(--sky); }
     #log { font: 13px/1.45 ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; max-height: 14em; overflow: auto;
       margin-top: 8px; }
@@ -91,11 +93,32 @@
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
+  <!-- 2026-12-11 (pgr4-nx hand-off 6; blacklight_reswitch's and celosia-nx's installers): LSFG frame generation's
+       shaders, made here from the player's own Lossless.dll (lib/lsfg.js); game.json "lsfg" -->
+  <section id="lsfg-step" hidden>
+    <h2><span class="n"></span>Add frame generation (optional)</h2>
+    <p>The port can add a generated frame between each two of the game's own (its menu's "Frame generation (LSFG)"
+      row). That needs shaders made from your own copy of Lossless Scaling's <code>Lossless.dll</code> (in its Steam
+      folder on your PC). Choose it here: the shaders are made in this browser and go into the package, in
+      <code>config/lsfg/Cache/Deko3D/</code>, the folder every port and emulator with LSFG reads (one copy is enough: skip this step if
+      your SD card has it already). The DLL never leaves this computer and is not put in the zip.</p>
+    <label class="button" for="dll">Choose Lossless.dll</label>
+    <input id="dll" type="file" accept=".dll">
+    <button id="lsfg-remove" type="button" hidden>Leave it out</button>
+    <div class="chosen" id="lsfg-state">Not added: the package has no frame generation shaders.</div>
+  </section>
   <section>
     <h2><span class="n">3. </span>Create the package</h2>
     <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
       <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
         Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
+    <!-- ssasr-nx-installer (2026-12-02): the coverage levels of the shader compile (manifest build.coverage; app.js) -->
+    <div class="option coverage" id="coverage-row" hidden>
+      <span>How many of the game's shader variants to compile: every one the console met in play, and the ones the
+        predictor expects from them. More takes longer here and more room on the SD card, and leaves fewer for the Switch
+        to compile in play.</span>
+      <div id="coverage-choices"></div>
+    </div>
     <!-- 2026-11-23 (vivapinata-nx-installer's options): the re-encodes of game.json "movies" and "audio" -->
     <p class="note" id="reencode-note" hidden>The re-encodes are lossy (smaller files, a little less quality) and optional:
       untick either one to keep the game's original movies or sounds (packed losslessly, as every file is; the port plays
@@ -107,6 +130,9 @@
       <span id="movies-text">Re-encode the movies to H.265 (recommended: the Switch's video hardware plays them). Needs a
         browser with an H.265 encoder (Chrome or Edge on a recent graphics card); without one, or unticked, the original
         movies are kept.</span></label>
+    <!-- 2026-11-26 (ilomilo-nx, the user: "give an option to exclude the trial video"): game.json "leave_out" -->
+    <label class="option" id="leave-out-row" hidden><input id="leave-out" type="checkbox" checked>
+      <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
     <p class="note">The shaders are made from your game's own files on all of this computer's cores, and the game's files
       are packed on all of them with LZ4 or ZXC (the game reads them as they were). The zip downloads while it is
