@@ -18,6 +18,9 @@ import sys
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(HERE, 'release', 'manifest.json')
+# 2026-12-29: what the port itself writes into the game folder when it is run from there (the achievements' names and the unlock file). No player's
+# disc has them, so a list with them would have the page refuse every copy.
+WRITTEN_BY_THE_PORT = re.compile(r'achievements/(names|[0-9a-f]{8})\.toml(\.tmp)?', re.IGNORECASE)
 
 
 def game_files(folder, skip=()):
@@ -28,7 +31,7 @@ def game_files(folder, skip=()):
         for n in names:
             full = os.path.join(dirpath, n)
             rel = os.path.relpath(full, folder).replace(os.sep, '/')
-            if any(r.fullmatch(rel) for r in res):
+            if WRITTEN_BY_THE_PORT.fullmatch(rel) or any(r.fullmatch(rel) for r in res):
                 continue
             out[rel] = os.path.getsize(full)
     return dict(sorted(out.items(), key=lambda kv: kv[0].lower()))

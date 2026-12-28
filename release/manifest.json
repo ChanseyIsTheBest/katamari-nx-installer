@@ -1,11 +1,11 @@
 {
-  "version": "1.0.3",
+  "version": "1.0.4",
   "builds": [
     {
       "edition": "Xbox 360 disc",
       "xex_sha256": "562e25174593942b4a6425cae9afa0e45c64d3711de58cd1a6772cdd916279f1",
       "nro": "katamari-nx.nro",
-      "nro_sha256": "0697961a1409644f24fdf7296aee73c0ecc27fdeb28b5d833c499537f0669739",
+      "nro_sha256": "dc5f4ece1accc08022f1569a53f29117658a8355fb0aa0245ddcb14c96de0e07",
       "game_files": {
         "alchemy.ini": 1610,
         "d02.dat": 312463360,
@@ -2450,23 +2450,18 @@
         ],
         "nro": []
       },
-      "variants_sha256": "f0c1b468063f3590cd9affd580f9c8e0a73a4b3a2b3687972066eaefc33549da",
+      "variants_sha256": "18f81983bdd4d8f741eb4056354660bba798ca23401df9f6ef547002fba0bdea",
       "files": [
         {
           "path": "pipeline_list.bin",
           "source": "pipeline_list.bin",
           "with_cache": true,
-          "sha256": "29e67a9f647926db3054e751b16059d7fd542ba468a50669c740f8b45e2000ae"
-        },
-        {
-          "path": "LICENSES.txt",
-          "source": "LICENSES.txt",
-          "sha256": "0fb0391c87adc224a94c7ec58de0f4a290d1aeab0cf00fa02ec58d5fdbe97e4d"
+          "sha256": "f14e36ad55de873f594b4bc3a700ea05fdfc2d7beed82c3ec350b8efe786e9a9"
         }
       ],
-      "deko3d_glsl_sha256": "c8dc2816b698d6ba79bca0d5ff939fd8942e25fbbf114cbd59a8bd5cef5a75da",
-      "deko3d_shaders_sha256": "f7f0dc4d3c093a5d1c228d8e2eaa2c403e7780ddcaf076fa1974df6fdb9a3003"
+      "deko3d_glsl_sha256": "5939b6c452e5bede457d6e0d17ba8f9b89e8ed35aa62aafd0aa083ed197df45f",
+      "deko3d_shaders_sha256": "3579d611296d5ca29584a0ea1ecfaff99d1c8c4367ed8b763b77bec010409f82"
     }
   ],
-  "shader_common_sha256": "0829133d710298ab8eeed506967d739298cef30febc27f220d4155f366893ca9"
+  "shader_common_sha256": "5867ba7b6124236e68042836c4b09ea4a9c4403261a70a64a2583ef6b13914c5"
 }

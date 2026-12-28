@@ -88,6 +88,7 @@ const tools = {
     pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes)),
   loadWmv3: async () => (await imp('wmv3.mjs'))(quiet()),
   loadXma: async () => (await imp('xma.mjs'))(quiet()),
+  loadBink: async () => (await imp('bink.mjs'))(quiet()),  // tabletennis-nx-installer
   loadZstd: async () => (await imp('zstd.mjs'))(quiet()),  // ssasr-nx-installer: the shaders' package (lib/zstd.js)
   ...(flag('opus') ? { encodeOpus: encodeOpusFfmpeg } : {}),
 };
